@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { landingPage } from './landingPage'
+
 
 
 export type Env = {
@@ -15,8 +15,9 @@ const app = new Hono<{ Bindings: Env }>()
 
 app.use('/*', cors())
 
-app.get('/', (c) => c.html(landingPage))
-
+app.get('/', (c) => {
+  return c.text('Hello Jay! API is working!')
+})
 app.get('/health', async (c) => {
   const categories = await c.env.DB.prepare('SELECT COUNT(*) AS count FROM categories').first<{ count: number }>()
   const events = await c.env.DB.prepare('SELECT COUNT(*) AS count FROM events').first<{ count: number }>()
